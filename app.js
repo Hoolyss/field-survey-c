@@ -86,7 +86,7 @@
     return a;
   }
 
-  var R = { id: rid(), version: "c-20261219", lang: "ja", started_at: new Date().toISOString(),
+  var R = { id: rid(), version: "c-20261219b", lang: "ja", started_at: new Date().toISOString(),
             ua_mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 1 : 0,
             about: {}, self: {}, pre: {}, trials: [], choice: {} };
   var lang = "ja", pageIdx = 0, pages = [];
