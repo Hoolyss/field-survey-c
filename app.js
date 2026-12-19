@@ -26,7 +26,7 @@
       about: "あなたについて", grade: "学年",
       grades: ["学部 1 年", "学部 2 年", "学部 3 年", "学部 4 年", "修士 1 年", "修士 2 年", "博士", "その他"],
       cat: "あなたの専攻に最も近いものを 1 つ選んでください",
-      major: "あなたの専攻を、差し支えない範囲で書いてください（任意。例: 情報工学で機械学習）",
+      major: "あなたの専攻を書いてください（例: 情報工学で機械学習、日本史、臨床心理学）",
       selfT: "あなた自身について", selfLead: "それぞれの文が、今のあなたにどのくらいあてはまりますか。",
       st: ["新しい事に挑戦することは好きだ", "誰もやった事のない物事にとても興味がある", "どこに行っても，新しい物事や経験を探す",
            "今日は、ふだん読まない分野の話題にも触れてみたい気分だ", "今は、よく知っている分野の話をじっくり深めたい気分だ", "今日は、これまで知らなかった分野を探索してみたい"],
@@ -55,7 +55,7 @@
       about: "关于你", grade: "年级",
       grades: ["本科 1 年级", "本科 2 年级", "本科 3 年级", "本科 4 年级", "研究生 1 年级", "研究生 2 年级", "研究生 3 年级", "博士", "其他"],
       cat: "请选择与你的专业最接近的一项",
-      major: "请在方便的范围内写下你的专业（选填。例：信息工程中的机器学习）",
+      major: "请写下你的专业（例：信息工程中的机器学习、日本史、临床心理学）",
       selfT: "关于你自己", selfLead: "下面每句话，在多大程度上符合现在的你？",
       st: ["我喜欢挑战新的事物", "我对没有人做过的事情非常感兴趣", "无论去哪里，我都会寻找新的事物和体验",
            "今天，我想接触一些平时不读的领域的话题", "现在，我想深入钻研自己熟悉的领域", "今天，我想探索一些以前不了解的领域"],
@@ -86,7 +86,7 @@
     return a;
   }
 
-  var R = { id: rid(), version: "c-20261218", lang: "ja", started_at: new Date().toISOString(),
+  var R = { id: rid(), version: "c-20261219", lang: "ja", started_at: new Date().toISOString(),
             ua_mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 1 : 0,
             about: {}, self: {}, pre: {}, trials: [], choice: {} };
   var lang = "ja", pageIdx = 0, pages = [];
@@ -152,7 +152,7 @@
     $page.appendChild(choice(L().cat, CATS.map(function (c) { return c.title[lang]; }), A, "cat", check));
     var inp = el("input", { type: "text", "class": "text", maxlength: "80" });
     inp.value = A.major || "";
-    inp.addEventListener("input", function () { A.major = inp.value; });
+    inp.addEventListener("input", function () { A.major = inp.value; check(); });
     $page.appendChild(el("div", { "class": "q" }, [el("div", { "class": "label", text: L().major }), inp]));
   }
   function pSelf() {
@@ -274,7 +274,7 @@
   function buildPages() {
     pages = [
       { draw: pIntro, ready: function () { return R.consent === 1; }, btn: "start" },
-      { draw: pAbout, ready: function () { return R.about.grade && R.about.cat; }, leave: assign },
+      { draw: pAbout, ready: function () { return R.about.grade && R.about.cat && (R.about.major || "").trim().length >= 2; }, leave: assign },
       { draw: pSelf, ready: function () { for (var i = 1; i <= 6; i++) if (!R.self["s" + i]) return false; return true; } },
       { draw: pPre, ready: function () { return R.pre_order.every(function (f) { return R.pre[f] && R.pre[f].know && R.pre[f].interest; }); } }];
     for (var i = 0; i < 6; i++) (function (i) {
